@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Sondage : photos rémunérées en Côte d'Ivoire</title>
+<meta name="description" content="Nous préparons une plateforme où les gens seront payés pour prendre en photo des objets, métiers et scènes de la vie en Côte d'Ivoire. Aide-nous à fixer des prix justes — 2 minutes." />
+<meta property="og:title" content="Sondage : photos rémunérées en Côte d'Ivoire" />
+<meta property="og:description" content="2 minutes pour nous aider à fixer des prix justes pour des photos de la vie en Côte d'Ivoire." />
+<meta name="theme-color" content="#F77F00" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --orange: #F77F00;
+    --orange-soft: #FFF1E0;
+    --green: #009E60;
+    --green-soft: #E6F4EE;
+    --ink: #1A1A1A;
+    --muted: #5B5B5B;
+    --line: #E6E6E6;
+    --bg: #FAFAF7;
+    --card: #FFFFFF;
+    --radius: 16px;
+    --shadow: 0 10px 30px rgba(0,0,0,.06);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 20px 16px 60px; }
+  .intro {
+    text-align: center;
+    padding: 8px 4px 20px;
+  }
+  .intro h1 { font-size: 24px; margin: 0 0 8px; font-weight: 800; letter-spacing: -.3px; color: var(--ink); }
+  .intro p { margin: 0; font-size: 15px; color: var(--muted); max-width: 560px; margin-inline: auto; }
+  .badge {
+    display: inline-block; background: var(--orange-soft); color: var(--orange);
+    padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; margin-bottom: 10px;
+  }
+  header.hero h1 { font-size: 24px; margin: 0 0 8px; font-weight: 800; letter-spacing: -.3px; }
+  header.hero p { margin: 0; font-size: 15px; opacity: .95; max-width: 560px; margin-inline: auto; }
+  .progress {
+    position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0 6px;
+  }
+  .progress-bar { height: 8px; background: var(--line); border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--orange), var(--green)); border-radius: 999px; transition: width .3s ease; }
+  .progress-label { font-size: 12px; color: var(--muted); margin-top: 4px; text-align: right; }
+  .card {
+    background: var(--card); border-radius: var(--radius); padding: 20px 18px; margin-bottom: 16px;
+    box-shadow: var(--shadow); border: 1px solid rgba(0,0,0,.04);
+  }
+  .qnum { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--orange-soft); color: var(--orange); font-weight: 700; font-size: 14px; margin-right: 8px; flex-shrink: 0; }
+  .qtitle { font-weight: 700; font-size: 16px; margin: 0 0 12px; display: flex; align-items: flex-start; gap: 4px; }
+  .qtitle .qnum { margin-top: 2px; }
+  .req { color: var(--orange); margin-left: 2px; }
+  .options { display: flex; flex-wrap: wrap; gap: 8px; }
+  .opt {
+    position: relative; cursor: pointer;
+  }
+  .opt input { position: absolute; opacity: 0; pointer-events: none; }
+  .opt span {
+    display: inline-block; padding: 10px 14px; border: 1.5px solid var(--line); border-radius: 12px;
+    font-size: 14px; font-weight: 500; background: #fff; transition: all .15s ease; user-select: none;
+  }
+  .opt input:checked + span { border-color: var(--orange); background: var(--orange-soft); color: var(--orange); font-weight: 600; }
+  .opt span:hover { border-color: var(--orange); }
+  input[type="text"], input[type="tel"], input[type="email"], select, textarea {
+    width: 100%; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px;
+    font-size: 15px; font-family: inherit; background: #fff; transition: border-color .15s;
+  }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--orange); box-shadow: 0 0 0 3px var(--orange-soft); }
+  textarea { resize: vertical; min-height: 80px; }
+  .matrix { display: flex; flex-direction: column; gap: 14px; }
+  .matrix-row { padding: 12px; background: var(--bg); border-radius: 12px; }
+  .matrix-label { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+  .matrix-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+  .matrix-opts .opt span { padding: 7px 10px; font-size: 12px; border-radius: 8px; }
+  .cities { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .city-chip { font-size: 12px; padding: 4px 10px; background: var(--green-soft); color: var(--green); border-radius: 999px; cursor: pointer; border: none; font-family: inherit; }
+  .city-chip:hover { background: var(--green); color: #fff; }
+  .contact-box { display: none; margin-top: 12px; }
+  .contact-box.show { display: block; }
+  .submit-wrap { text-align: center; margin-top: 8px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 14px 26px; border: none; border-radius: 14px; font-size: 16px; font-weight: 700;
+    cursor: pointer; font-family: inherit; transition: transform .15s, box-shadow .15s;
+  }
+  .btn-primary { background: linear-gradient(135deg, var(--orange), #FF9A3C); color: #fff; box-shadow: 0 8px 20px rgba(247,127,0,.3); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(247,127,0,.4); }
+  .btn-primary:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+  .btn-ghost { background: #fff; color: var(--ink); border: 1.5px solid var(--line); }
+  .btn-ghost:hover { border-color: var(--orange); color: var(--orange); }
+  .success {
+    display: none; text-align: center; padding: 30px 16px;
+  }
+  .success.show { display: block; }
+  .success .check { width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 50%; background: var(--green-soft); color: var(--green); display: flex; align-items: center; justify-content: center; font-size: 32px; }
+  .success h2 { margin: 0 0 8px; font-size: 22px; }
+  .success p { color: var(--muted); margin: 0 0 16px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 12px; }
+  .footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 24px; }
+  .err { color: #D32F2F; font-size: 13px; margin-top: 6px; display: none; }
+  .err.show { display: block; }
+  .hidden { display: none !important; }
+  @media (max-width: 480px) {
+    header.hero h1 { font-size: 20px; }
+    .card { padding: 16px 14px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="intro">
+    <span class="badge">📸 Sondage — 2 minutes</span>
+    <h1>Photos rémunérées en Côte d'Ivoire</h1>
+    <p>Nous préparons une plateforme où les gens seront payés pour prendre en photo des objets, métiers et scènes de la vie en Côte d'Ivoire. Ces photos serviront à apprendre aux intelligences artificielles à mieux connaître l'Afrique. Nous commençons en Côte d'Ivoire, avec l'ambition d'étendre la plateforme à toute l'Afrique. Ce sondage nous aide à fixer des prix justes.</p>
+  </div>
+
+  <div class="progress">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-label" id="progressLabel">0 / 10 réponses</div>
+  </div>
+
+  <form id="survey" novalidate>
+    <!-- Q1 -->
+    <div class="card" data-q="1">
+      <p class="qtitle"><span class="qnum">1</span>Quel âge as-tu ?<span class="req">*</span></p>
+      <div class="options" id="q1">
+        <label class="opt"><input type="radio" name="q1" value="Moins de 18" required><span>Moins de 18</span></label>
+        <label class="opt"><input type="radio" name="q1" value="18-24"><span>18-24</span></label>
+        <label class="opt"><input type="radio" name="q1" value="25-34"><span>25-34</span></label>
+        <label class="opt"><input type="radio" name="q1" value="35-44"><span>35-44</span></label>
+        <label class="opt"><input type="radio" name="q1" value="45-54"><span>45-54</span></label>
+        <label class="opt"><input type="radio" name="q1" value="55+"><span>55 et +</span></label>
+      </div>
+      <div class="err" data-for="q1">Choisis une option.</div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="card" data-q="2">
+      <p class="qtitle"><span class="qnum">2</span>Dans quelle ville vis-tu ?<span class="req">*</span></p>
+      <input type="text" id="q2" name="q2" placeholder="Ex. : Abidjan, Bouaké, Yamoussoukro…" list="citiesList" required />
+      <datalist id="citiesList">
+        <option value="Abidjan"><option value="Bouaké"><option value="Daloa"><option value="Yamoussoukro">
+        <option value="San-Pédro"><option value="Korhogo"><option value="Man"><option value="Gagnoa">
+        <option value="Abengourou"><option value="Divo"><option value="Bondoukou"><option value="Ferkessédougou">
+      </datalist>
+      <div class="cities">
+        <button type="button" class="city-chip" data-city="Abidjan">Abidjan</button>
+        <button type="button" class="city-chip" data-city="Bouaké">Bouaké</button>
+        <button type="button" class="city-chip" data-city="Yamoussoukro">Yamoussoukro</button>
+        <button type="button" class="city-chip" data-city="San-Pédro">San-Pédro</button>
+        <button type="button" class="city-chip" data-city="Korhogo">Korhogo</button>
+      </div>
+      <div class="err" data-for="q2">Indique ta ville.</div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="card" data-q="3">
+      <p class="qtitle"><span class="qnum">3</span>As-tu un smartphone avec un appareil photo correct ?<span class="req">*</span></p>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q3" value="Oui" required><span>Oui</span></label>
+        <label class="opt"><input type="radio" name="q3" value="Non"><span>Non</span></label>
+      </div>
+      <div class="err" data-for="q3">Choisis une option.</div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="card" data-q="4">
+      <p class="qtitle"><span class="qnum">4</span>Utilises-tu le mobile money (Orange, MTN, Wave, Moov) ?<span class="req">*</span></p>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q4" value="Oui" required><span>Oui</span></label>
+        <label class="opt"><input type="radio" name="q4" value="Non"><span>Non</span></label>
+      </div>
+      <div class="err" data-for="q4">Choisis une option.</div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="card" data-q="5">
+      <p class="qtitle"><span class="qnum">5</span>Pour chaque type de photo, combien faudrait-il te payer par photo validée pour que ça vaille ton temps ?<span class="req">*</span></p>
+      <div class="matrix" id="matrix">
+        <div class="matrix-row">
+          <div class="matrix-label">Un objet du quotidien (marmite, panier, ustensile)</div>
+          <div class="matrix-opts">
+            <label class="opt"><input type="radio" name="m1" value="Moins de 50 F" required><span>Moins de 50 F</span></label>
+            <label class="opt"><input type="radio" name="m1" value="50 à 100 F"><span>50-100 F</span></label>
+            <label class="opt"><input type="radio" name="m1" value="100 à 200 F"><span>100-200 F</span></label>
+            <label class="opt"><input type="radio" name="m1" value="200 à 500 F"><span>200-500 F</span></label>
+            <label class="opt"><input type="radio" name="m1" value="Plus de 500 F"><span>+500 F</span></label>
+          </div>
+        </div>
+        <div class="matrix-row">
+          <div class="matrix-label">Un marché ou un métier</div>
+          <div class="matrix-opts">
+            <label class="opt"><input type="radio" name="m2" value="Moins de 50 F" required><span>Moins de 50 F</span></label>
+            <label class="opt"><input type="radio" name="m2" value="50 à 100 F"><span>50-100 F</span></label>
+            <label class="opt"><input type="radio" name="m2" value="100 à 200 F"><span>100-200 F</span></label>
+            <label class="opt"><input type="radio" name="m2" value="200 à 500 F"><span>200-500 F</span></label>
+            <label class="opt"><input type="radio" name="m2" value="Plus de 500 F"><span>+500 F</span></label>
+          </div>
+        </div>
+        <div class="matrix-row">
+          <div class="matrix-label">Un mariage ou une cérémonie</div>
+          <div class="matrix-opts">
+            <label class="opt"><input type="radio" name="m3" value="Moins de 50 F" required><span>Moins de 50 F</span></label>
+            <label class="opt"><input type="radio" name="m3" value="50 à 100 F"><span>50-100 F</span></label>
+            <label class="opt"><input type="radio" name="m3" value="100 à 200 F"><span>100-200 F</span></label>
+            <label class="opt"><input type="radio" name="m3" value="200 à 500 F"><span>200-500 F</span></label>
+            <label class="opt"><input type="radio" name="m3" value="Plus de 500 F"><span>+500 F</span></label>
+          </div>
+        </div>
+        <div class="matrix-row">
+          <div class="matrix-label">Un objet qu'on ne trouve que dans un village</div>
+          <div class="matrix-opts">
+            <label class="opt"><input type="radio" name="m4" value="Moins de 50 F" required><span>Moins de 50 F</span></label>
+            <label class="opt"><input type="radio" name="m4" value="50 à 100 F"><span>50-100 F</span></label>
+            <label class="opt"><input type="radio" name="m4" value="100 à 200 F"><span>100-200 F</span></label>
+            <label class="opt"><input type="radio" name="m4" value="200 à 500 F"><span>200-500 F</span></label>
+            <label class="opt"><input type="radio" name="m4" value="Plus de 500 F"><span>+500 F</span></label>
+          </div>
+        </div>
+        <div class="matrix-row">
+          <div class="matrix-label">Une pratique traditionnelle (fabrication, rituel, cuisine)</div>
+          <div class="matrix-opts">
+            <label class="opt"><input type="radio" name="m5" value="Moins de 50 F" required><span>Moins de 50 F</span></label>
+            <label class="opt"><input type="radio" name="m5" value="50 à 100 F"><span>50-100 F</span></label>
+            <label class="opt"><input type="radio" name="m5" value="100 à 200 F"><span>100-200 F</span></label>
+            <label class="opt"><input type="radio" name="m5" value="200 à 500 F"><span>200-500 F</span></label>
+            <label class="opt"><input type="radio" name="m5" value="Plus de 500 F"><span>+500 F</span></label>
+          </div>
+        </div>
+      </div>
+      <div class="err" data-for="q5">Complète tous les types de photo.</div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="card" data-q="6">
+      <p class="qtitle"><span class="qnum">6</span>Combien de temps pourrais-tu y consacrer par semaine ?<span class="req">*</span></p>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q6" value="Moins de 1 h" required><span>Moins de 1 h</span></label>
+        <label class="opt"><input type="radio" name="q6" value="1 à 3 h"><span>1 à 3 h</span></label>
+        <label class="opt"><input type="radio" name="q6" value="Plus de 3 h"><span>Plus de 3 h</span></label>
+      </div>
+      <div class="err" data-for="q6">Choisis une option.</div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="card" data-q="7">
+      <p class="qtitle"><span class="qnum">7</span>Préfères-tu être payé par photo ou par mission terminée ?<span class="req">*</span></p>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q7" value="Par photo" required><span>Par photo</span></label>
+        <label class="opt"><input type="radio" name="q7" value="Par mission terminée"><span>Par mission terminée</span></label>
+      </div>
+      <div class="err" data-for="q7">Choisis une option.</div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="card" data-q="8">
+      <p class="qtitle"><span class="qnum">8</span>À partir de quel montant voudrais-tu recevoir ton paiement ?<span class="req">*</span></p>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q8" value="500 F" required><span>500 F</span></label>
+        <label class="opt"><input type="radio" name="q8" value="1 000 F"><span>1 000 F</span></label>
+        <label class="opt"><input type="radio" name="q8" value="2 000 F"><span>2 000 F</span></label>
+        <label class="opt"><input type="radio" name="q8" value="Peu importe"><span>Peu importe</span></label>
+      </div>
+      <div class="err" data-for="q8">Choisis une option.</div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="card" data-q="9">
+      <p class="qtitle"><span class="qnum">9</span>Qu'est-ce qui t'inquiéterait le plus ?<span class="req">*</span></p>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q9" value="Vie privée" required><span>Vie privée</span></label>
+        <label class="opt"><input type="radio" name="q9" value="Visages sur les photos"><span>Visages sur les photos</span></label>
+        <label class="opt"><input type="radio" name="q9" value="Ne pas être payé"><span>Ne pas être payé</span></label>
+        <label class="opt"><input type="radio" name="q9" value="Perdre du temps"><span>Perdre du temps</span></label>
+        <label class="opt"><input type="radio" name="q9" value="Autre"><span>Autre</span></label>
+      </div>
+      <div id="q9other" class="contact-box">
+        <input type="text" id="q9text" placeholder="Précise ta réponse…" />
+      </div>
+      <div class="err" data-for="q9">Choisis une option.</div>
+    </div>
+
+    <!-- Q10 -->
+    <div class="card" data-q="10">
+      <p class="qtitle"><span class="qnum">10</span>Veux-tu être contacté quand la plateforme sera lancée ? Si oui, laisse ton numéro ou ton e-mail.</p>
+      <label class="opt" style="display:inline-flex;align-items:center;gap:8px;">
+        <input type="checkbox" id="contactConsent" />
+        <span>Oui, je veux être contacté</span>
+      </label>
+      <div class="contact-box" id="contactBox">
+        <input type="text" id="contactInfo" placeholder="Numéro (ex. 07 08 09 10 11) ou e-mail" />
+      </div>
+    </div>
+
+    <div class="submit-wrap">
+      <button type="submit" class="btn btn-primary" id="submitBtn">Envoyer mes réponses ✨</button>
+      <p style="font-size:12px;color:var(--muted);margin-top:10px;">Tes réponses seront envoyées via WhatsApp pour que nous puissions les recevoir directement.</p>
+    </div>
+  </form>
+
+  <div class="success" id="success">
+    <div class="check">✓</div>
+    <h2>Merci beaucoup ! 🙏</h2>
+    <p>Tes réponses ont été préparées. Si WhatsApp ne s'est pas ouvert, utilise les boutons ci-dessous.</p>
+    <div class="actions">
+      <a id="waLink" class="btn btn-primary" target="_blank" rel="noopener">Ouvrir WhatsApp</a>
+      <a id="mailLink" class="btn btn-ghost" target="_blank" rel="noopener">Envoyer par e-mail</a>
+      <button id="exportBtn" class="btn btn-ghost" type="button">Télécharger (JSON)</button>
+    </div>
+    <p style="font-size:12px;color:var(--muted);margin-top:14px;">Une copie de tes réponses est conservée sur cet appareil.</p>
+  </div>
+
+  <div class="footer">Sondage photos rémunérées — Côte d'Ivoire · Merci pour ton temps 🇨🇮</div>
+</div>
+
+<script>
+(function(){
+  const $ = (s, r=document) => r.querySelector(s);
+  const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+
+  const form = $('#survey');
+  const success = $('#success');
+  const fill = $('#progressFill');
+  const label = $('#progressLabel');
+
+  function val(name){ const el = form.querySelector(`[name="${name}"]:checked`); return el ? el.value : ''; }
+
+  function isAnswered(q){
+    if(q===1) return !!val('q1');
+    if(q===2) return $('#q2').value.trim().length>0;
+    if(q===3) return !!val('q3');
+    if(q===4) return !!val('q4');
+    if(q===5) return ['m1','m2','m3','m4','m5'].every(n=>!!val(n));
+    if(q===6) return !!val('q6');
+    if(q===7) return !!val('q7');
+    if(q===8) return !!val('q8');
+    if(q===9) return !!val('q9');
+    if(q===10) return true;
+    return false;
+  }
+
+  function updateProgress(){
+    let n=0; for(let i=1;i<=10;i++) if(isAnswered(i)) n++;
+    fill.style.width = (n/10*100)+'%';
+    label.textContent = n+' / 10 réponses';
+  }
+
+  form.addEventListener('change', updateProgress);
+  form.addEventListener('input', updateProgress);
+
+  // city chips
+  $$('.city-chip').forEach(c=> c.addEventListener('click', ()=>{ $('#q2').value = c.dataset.city; updateProgress(); }));
+
+  // q9 other toggle
+  $$('input[name="q9"]').forEach(r=>{
+    r.addEventListener('change', ()=>{
+      const show = r.value==='Autre' && r.checked;
+      $('#q9other').classList.toggle('show', show);
+      if(!show) $('#q9text').value='';
+    });
+  });
+
+  // contact consent toggle
+  $('#contactConsent').addEventListener('change', (e)=>{
+    $('#contactBox').classList.toggle('show', e.target.checked);
+    if(!e.target.checked) $('#contactInfo').value='';
+  });
+
+  function showError(key, show){
+    const el = document.querySelector(`.err[data-for="${key}"]`);
+    if(el) el.classList.toggle('show', show);
+  }
+
+  function validate(){
+    let ok = true;
+    // q1
+    if(!val('q1')){ showError('q1',true); ok=false; } else showError('q1',false);
+    if(!$('#q2').value.trim()){ showError('q2',true); ok=false; } else showError('q2',false);
+    if(!val('q3')){ showError('q3',true); ok=false; } else showError('q3',false);
+    if(!val('q4')){ showError('q4',true); ok=false; } else showError('q4',false);
+    const mOk = ['m1','m2','m3','m4','m5'].every(n=>!!val(n));
+    if(!mOk){ showError('q5',true); ok=false; } else showError('q5',false);
+    if(!val('q6')){ showError('q6',true); ok=false; } else showError('q6',false);
+    if(!val('q7')){ showError('q7',true); ok=false; } else showError('q7',false);
+    if(!val('q8')){ showError('q8',true); ok=false; } else showError('q8',false);
+    if(!val('q9')){ showError('q9',true); ok=false; } else showError('q9',false);
+    return ok;
+  }
+
+  function buildData(){
+    let q9 = val('q9');
+    if(q9==='Autre'){ const t = $('#q9text').value.trim(); if(t) q9 = 'Autre : '+t; }
+    const contact = $('#contactConsent').checked ? ($('#contactInfo').value.trim() || 'Oui (non renseigné)') : 'Non';
+    return {
+      age: val('q1'),
+      ville: $('#q2').value.trim(),
+      smartphone: val('q3'),
+      mobileMoney: val('q4'),
+      prix: {
+        objetQuotidien: val('m1'),
+        marcheMetier: val('m2'),
+        mariageCeremonie: val('m3'),
+        objetVillage: val('m4'),
+        pratiqueTraditionnelle: val('m5'),
+      },
+      tempsSemaine: val('q6'),
+      modePaiement: val('q7'),
+      seuilPaiement: val('q8'),
+      inquietude: q9,
+      contact: contact,
+      date: new Date().toISOString(),
+    };
+  }
+
+  function buildMessage(d){
+    return [
+      "📸 SONDAGE — Photos rémunérées CI",
+      "",
+      "1. Âge : "+d.age,
+      "2. Ville : "+d.ville,
+      "3. Smartphone photo correct : "+d.smartphone,
+      "4. Mobile money : "+d.mobileMoney,
+      "5. Prix par photo validée :",
+      "   • Objet quotidien : "+d.prix.objetQuotidien,
+      "   • Marché/métier : "+d.prix.marcheMetier,
+      "   • Mariage/cérémonie : "+d.prix.mariageCeremonie,
+      "   • Objet de village : "+d.prix.objetVillage,
+      "   • Pratique traditionnelle : "+d.prix.pratiqueTraditionnelle,
+      "6. Temps/semaine : "+d.tempsSemaine,
+      "7. Paiement : "+d.modePaiement,
+      "8. Seuil de paiement : "+d.seuilPaiement,
+      "9. Inquiétude principale : "+d.inquietude,
+      "10. Contact souhaité : "+d.contact,
+      "",
+      "Envoyé le "+new Date().toLocaleString('fr-FR'),
+    ].join("\n");
+  }
+
+  let lastData = null;
+  form.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    if(!validate()){ 
+      // scroll to first error
+      const first = document.querySelector('.err.show');
+      if(first) first.scrollIntoView({behavior:'smooth', block:'center'});
+      return;
+    }
+    const data = buildData();
+    lastData = data;
+    // save locally
+    try {
+      const key = 'sondage_photos_ci';
+      const arr = JSON.parse(localStorage.getItem(key)||'[]');
+      arr.push(data);
+      localStorage.setItem(key, JSON.stringify(arr));
+    } catch(err){}
+
+    const msg = buildMessage(data);
+    const waNumber = '225151750606';
+    const waUrl = 'https://wa.me/'+waNumber+'?text='+encodeURIComponent(msg);
+    const mailUrl = 'mailto:djaguicamara050@gmail.com?subject='+encodeURIComponent('Sondage photos rémunérées CI')+'&body='+encodeURIComponent(msg);
+
+    $('#waLink').href = waUrl;
+    $('#mailLink').href = mailUrl;
+
+    form.classList.add('hidden');
+    success.classList.add('show');
+    // auto open whatsapp
+    window.open(waUrl, '_blank');
+    success.scrollIntoView({behavior:'smooth'});
+  });
+
+  $('#exportBtn').addEventListener('click', ()=>{
+    if(!lastData) return;
+    const blob = new Blob([JSON.stringify(lastData,null,2)], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'sondage-photos-ci.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+  });
+
+  updateProgress();
+})();
+</script>
+</body>
+</html>
