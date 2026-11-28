@@ -70,7 +70,7 @@ legend{padding:0;margin-bottom:12px;font-size:15px;font-weight:500}
 <label class="lab q">Veux-tu être prévenu au lancement ? <span class="hint">Facultatif</span><input class="field" type="text" name="contact" placeholder="Numéro ou e-mail"></label>
 <div class="send"><button class="btn" type="submit">Envoyer mes réponses</button><p class="note">Tes réponses restent confidentielles et ne servent qu'à fixer les prix.</p></div></section>
 </form>
-<div class="success" id="success"><h3>Merci beaucoup !</h3><p>Tes réponses ont été envoyées. Si WhatsApp ne s'est pas ouvert, utilise les boutons ci-dessous.</p><div class="actions"><a id="waLink" class="btn" target="_blank" rel="noopener">Ouvrir WhatsApp</a><a id="mailLink" class="btn btn-ghost" target="_blank" rel="noopener">Envoyer par e-mail</a></div></div>
+<div class="success" id="success"><h3>Merci beaucoup !</h3><p>Tes réponses ont été préparées. Ton application e-mail va s'ouvrir pour les envoyer. Si ce n'est pas le cas, utilise le bouton ci-dessous.</p><div class="actions"><a id="mailLink" class="btn" target="_blank" rel="noopener">Envoyer par e-mail</a></div></div>
 </div>
 <script>
 (function(){
@@ -107,12 +107,10 @@ legend{padding:0;margin-bottom:12px;font-size:15px;font-weight:500}
     e.preventDefault();
     const msg = buildMsg();
     try { const arr = JSON.parse(localStorage.getItem('sondage_photos_ci')||'[]'); arr.push({msg:msg,date:new Date().toISOString()}); localStorage.setItem('sondage_photos_ci', JSON.stringify(arr)); } catch(err){}
-    const wa = 'https://wa.me/225151750606?text='+encodeURIComponent(msg);
     const mail = 'mailto:djaguicamara050@gmail.com?subject='+encodeURIComponent('Sondage photos rémunérées CI')+'&body='+encodeURIComponent(msg);
-    document.getElementById('waLink').href = wa;
     document.getElementById('mailLink').href = mail;
     document.getElementById('success').classList.add('show');
-    window.open(wa,'_blank');
+    window.location.href = mail;
     document.getElementById('success').scrollIntoView({behavior:'smooth'});
   });
 })();
